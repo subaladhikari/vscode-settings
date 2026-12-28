@@ -449,4 +449,12 @@
     "command": "-workbench.action.chat.insertCodeBlock",
     "when": "accessibleViewInCodeBlock && chatIsEnabled || chatIsEnabled && inChat && !inChatInput"
   },
+  {
+    "key": "ctrl+p",
+    "command": "-workbench.action.quickOpen"
+  },
+  {
+    "key": "ctrl+p",
+    "command": "workbench.action.browser.open"
+  }
 ]
