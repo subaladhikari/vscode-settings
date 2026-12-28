@@ -1,192 +1,218 @@
 {
-  // Accessibility settings
+  // Accessibility
   "accessibility.openChatEditedFiles": true,
-  // Breadcrumbs settings
-  "breadcrumbs.enabled": true,
-  "breadcrumbs.filePath": "on",
-  // Chat settings
+
+  // Chat
   "chat.editor.fontSize": 12,
   "chat.fontSize": 14,
   "chat.notifyWindowOnResponseReceived": "off",
-  "chat.viewSessions.orientation": "stacked",
+  "chat.plugins.marketplaces": ["github/awesome-copilot#marketplace", "https://github.com/Shopify/shopify-ai-toolkit"],
   "chat.tips.enabled": false,
-  // CSS settings
-  "css.validate": true,
+  "chat.viewSessions.orientation": "stacked",
+
+  // Color Highlight
+  "color-highlight.markRuler": false,
+
+  // CSS
   "css.format.spaceAroundSelectorSeparator": true,
-  // Diff-Editor settings
+
+  // Diff editor
   "diffEditor.ignoreTrimWhitespace": false,
-  // Editor settings
-  "editor.acceptSuggestionOnEnter": "on",
-  "editor.accessibilitySupport": "off",
-  "editor.autoIndent": "full",
-  "editor.bracketPairColorization.enabled": true,
+
+  // Editor
   "editor.codeActionsOnSave": {
     "source.fixAll": "never",
-    "source.organizeImports": "never",
+    "source.organizeImports": "never"
   },
+  "editor.codeLensFontFamily": "'Cascadia Code NF', Consolas, monospace",
   "editor.cursorBlinking": "solid",
   "editor.cursorSmoothCaretAnimation": "on",
-  "editor.cursorStyle": "line",
-  "editor.detectIndentation": true,
   "editor.find.addExtraSpaceOnTop": false,
   "editor.fontFamily": "'Cascadia Code NF', Consolas, monospace",
   "editor.fontLigatures": true,
   "editor.fontSize": 15,
-  "editor.fontWeight": "normal",
   "editor.formatOnPaste": false,
   "editor.formatOnSave": false,
   "editor.guides.bracketPairs": "active",
   "editor.guides.bracketPairsHorizontal": "active",
-  "editor.guides.highlightActiveIndentation": true,
-  "editor.guides.indentation": true,
   "editor.hover.enabled": "on",
+  "editor.inlayHints.fontFamily": "'Cascadia Code NF', Consolas, monospace",
   "editor.inlineSuggest.edits.showCollapsed": true,
-  "editor.inlineSuggest.enabled": true,
   "editor.letterSpacing": 0.25,
   "editor.lightbulb.enabled": "onCode",
   "editor.lineHeight": 1.75,
   "editor.linkedEditing": true,
-  "editor.matchBrackets": "near",
   "editor.minimap.enabled": false,
-  "editor.overviewRulerBorder": false,
   "editor.occurrencesHighlightDelay": 0,
-  "editor.parameterHints.enabled": true,
+  "editor.overviewRulerBorder": false,
   "editor.quickSuggestions": {
     "comments": "off",
     "other": "on",
-    "strings": "on",
+    "strings": "on"
   },
   "editor.quickSuggestionsDelay": 0,
   "editor.renderWhitespace": "boundary",
   "editor.semanticHighlighting.enabled": true,
   "editor.snippetSuggestions": "top",
-  "editor.stickyScroll.enabled": true,
-  "editor.suggest.filterGraceful": true,
   "editor.suggest.preview": true,
   "editor.suggest.showStatusBar": true,
   "editor.suggestFontSize": 14,
   "editor.suggestLineHeight": 24,
-  "editor.suggestOnTriggerCharacters": true,
   "editor.suggestSelection": "recentlyUsed",
   "editor.tabCompletion": "on",
   "editor.tabSize": 2,
-  "editor.trimAutoWhitespace": true,
   "editor.unicodeHighlight.allowedLocales": {
-    "cs": true,
+    "cs": true
   },
-  "editor.unicodeHighlight.invisibleCharacters": true,
   "editor.unicodeHighlight.ambiguousCharacters": true,
+  "editor.unicodeHighlight.invisibleCharacters": true,
   "editor.wordBasedSuggestions": "off",
   "editor.wordWrap": "bounded",
   "editor.wordWrapColumn": 120,
-  "editor.codeLensFontFamily": "'Cascadia Code NF', Consolas, monospace",
-  "editor.inlayHints.fontFamily": "'Cascadia Code NF', Consolas, monospace",
-  // Emmet settings
+
+  // EditorConfig
+  "editorconfig.generateAuto": false,
+
+  // Emmet
   "emmet.excludeLanguages": ["markdown"],
   "emmet.includeLanguages": {
+    "javascript": "javascriptreact",
     "liquid": "html",
     "postcss": "css",
-    "javascript": "javascriptreact",
-    "typescript": "typescriptreact",
+    "typescript": "typescriptreact"
   },
   "emmet.showExpandedAbbreviation": "always",
-  "emmet.showAbbreviationSuggestions": true,
   "emmet.showSuggestionsAsSnippets": true,
   "emmet.triggerExpansionOnTab": true,
-  // Explorer settings
+
+  // Explorer
   "explorer.compactFolders": false,
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
   "explorer.confirmPasteNative": true,
-  // Extensions settings
+
+  // Extensions
   "extensions.autoUpdate": "on",
   "extensions.ignoreRecommendations": true,
-  // Files settings
+
+  // Files
   "files.associations": {
-    "*.css": "tailwindcss",
-    ".env*": "dotenv",
     "*.liquid": "liquid",
+    ".env*": "dotenv"
   },
   "files.autoSave": "off",
   "files.defaultLanguage": "${activeEditorLanguage}",
   "files.exclude": {
-    "**/.DS_Store": true,
     "**/.coverage": true,
-    "**/.git": true,
-    "**/.hg": true,
-    "**/.svn": true,
-    "**/CVS": true,
     ".build": true,
     ".history": true,
     ".profile-oss": true,
-    "vendor": true,
+    "vendor": true
   },
   "files.insertFinalNewline": true,
-  "files.trimTrailingWhitespace": true,
   "files.readonlyInclude": {
+    "**/Cargo.lock": true,
     "**/node_modules/**": true,
-    "**/yarn.lock": true,
     "**/package-lock.json": true,
     "**/pnpm-lock.yaml": true,
-    "**/Cargo.lock": true,
+    "**/yarn.lock": true
   },
+  "files.trimTrailingWhitespace": true,
   "files.watcherExclude": {
-    "**/node_modules/**": true,
     "**/.next/**": true,
     "**/.nuxt/**": true,
     "**/.output/**": true,
     "**/.turbo/**": true,
-    "**/dist/**": true,
     "**/coverage/**": true,
+    "**/dist/**": true,
+    "**/node_modules/**": true
   },
-  // Git settings
-  /* "git.branchProtection": ["main", "release/*"],
-  "git.branchProtectionPrompt": "alwaysPrompt", */
-  "git.branchRandomName.enable": false,
+
+  // Git
   "git.confirmSync": false,
   "git.diagnosticsCommitHook.enabled": true,
   "git.diagnosticsCommitHook.sources": {
     "*": "error",
-    "ts": "warning",
     "eslint": "warning",
+    "ts": "warning"
   },
-  "git.enableSmartCommit": false,
-  "git.ignoreLimitWarning": false,
   "git.openRepositoryInParentFolders": "prompt",
-  "git.pullBeforeCheckout": false,
   "git.terminalAuthentication": false,
+
   // GitHub Copilot
-  "github.copilot.enable": {
-    "*": true,
-    "plaintext": false,
-    "markdown": false,
-    "scminput": false,
-  },
-  "github.copilot.chat.languageContext.inline.typescript.enabled": true,
   "github.copilot.chat.languageContext.fix.typescript.enabled": true,
+  "github.copilot.chat.languageContext.inline.typescript.enabled": true,
   "github.copilot.chat.languageContext.typescript.enabled": true,
   "github.copilot.chat.languageContext.typescript.includeDocumentation": true,
   "github.copilot.chat.scopeSelection": true,
+  "github.copilot.enable": {
+    "*": true,
+    "markdown": false,
+    "plaintext": false,
+    "scminput": false
+  },
   "github.copilot.nextEditSuggestions.enabled": false,
-  // HTML settings
-  "html.format.enable": false,
-  "html.validate.scripts": true,
-  "html.validate.styles": true,
-  // JS/TS settings
-  "js/ts.experimental.useTsgo": true,
-  "js/ts.validate.enabled": true,
+
+  // Image Preview
+  "gutterpreview.currentColorForSVG": "black",
+  "gutterpreview.imagePreviewMaxHeight": 25,
+  "gutterpreview.imagePreviewMaxWidth": 25,
+
+  // Highlight Matching Tag
+  "highlight-matching-tag.styles": {
+    "opening": {
+      "left": {
+        "custom": {
+          "borderColor": "yellow",
+          "borderRadius": "4px",
+          "borderStyle": "solid",
+          "borderWidth": "0 0 0 2px",
+          "overviewRulerColor": "white"
+        }
+      },
+      "right": {
+        "custom": {
+          "borderColor": "yellow",
+          "borderRadius": "4px",
+          "borderStyle": "solid",
+          "borderWidth": "0 2px 0 0",
+          "overviewRulerColor": "white"
+        }
+      }
+    }
+  },
+
+  // JavaScript and TypeScript
   "js/ts.preferences.quoteStyle": "single",
   "js/ts.updateImportsOnFileMove.enabled": "always",
-  // JSON settings
+
+  // JSON
   "json.schemaDownload.trustedDomains": {
-    "https://schemastore.azurewebsites.net/": true,
-    "https://raw.githubusercontent.com/": true,
-    "https://www.schemastore.org/": true,
-    "https://json.schemastore.org/": true,
-    "https://json-schema.org/": true,
     "https://biomejs.dev": true,
+    "https://json-schema.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://raw.githubusercontent.com/": true,
+    "https://schemastore.azurewebsites.net/": true,
+    "https://www.schemastore.org/": true
   },
-  // Search settings
+
+  // Material Icon Theme
+  "material-icon-theme.folders.associations": {
+    "ui": "Theme"
+  },
+
+  // Package JSON Upgrade
+  "package-json-upgrade.majorUpgradeColorOverwrite": "#EE4458",
+  "package-json-upgrade.minorUpgradeColorOverwrite": "#FDE047",
+  "package-json-upgrade.patchUpgradeColorOverwrite": "#22C55E",
+
+  // Project Manager
+  "projectManager.git.baseFolders": ["C:/Users/subal/Code"],
+  "projectManager.git.ignoredFolders": ["node_modules", "out", "dist", "build", ".next", "vendor"],
+  "projectManager.git.maxDepthRecursion": 4,
+  "projectManager.sortList": "Name",
+
+  // Search
   "search.exclude": {
     "**/.next": true,
     "**/.output": true,
@@ -203,42 +229,57 @@
     "**/vendor": true,
     "**/yarn.lock": true,
     ".build/**": true,
-    "cli/target/**": true,
+    "cli/target/**": true
   },
-  "search.useIgnoreFiles": true,
-  // General settings
+
+  // Workspace Trust
   "security.workspace.trust.enabled": true,
   "security.workspace.trust.untrustedFiles": "prompt",
-  // Terminal settings
-  "terminal.integrated.cursorBlinking": false,
+
+  // Tailwind CSS
+  "tailwindCSS.emmetCompletions": true,
+  "tailwindCSS.includeLanguages": {
+    "liquid": "html"
+  },
+
+  // Terminal
   "terminal.integrated.cursorStyle": "line",
   "terminal.integrated.defaultProfile.windows": "Git Bash",
   "terminal.integrated.enablePersistentSessions": false,
   "terminal.integrated.fontFamily": "'Cascadia Code NF', Consolas, monospace",
   "terminal.integrated.fontSize": 14,
-  "terminal.integrated.fontWeight": "normal",
   "terminal.integrated.initialHint": false,
   "terminal.integrated.lineHeight": 1.5,
-  "terminal.integrated.stickyScroll.enabled": false,
   "terminal.integrated.profiles.windows": {
-    "PowerShell": {
-      "source": "PowerShell",
-      "icon": "terminal-powershell",
-    },
     "Command Prompt": {
-      "path": ["${env:windir}\\Sysnative\\cmd.exe", "${env:windir}\\System32\\cmd.exe"],
       "args": [],
       "icon": "terminal-cmd",
+      "path": ["${env:windir}\\Sysnative\\cmd.exe", "${env:windir}\\System32\\cmd.exe"]
     },
     "Git Bash": {
-      "path": "C:\\Program Files\\Git\\bin\\bash.exe",
       "args": ["--login", "-i"],
+      "path": "C:\\Program Files\\Git\\bin\\bash.exe"
     },
+    "PowerShell": {
+      "icon": "terminal-powershell",
+      "source": "PowerShell"
+    }
   },
-  // Window settings
+  "terminal.integrated.stickyScroll.enabled": false,
+
+  // Shopify Theme Check
+  "themeCheck.checkOnChange": true,
+  "themeCheck.checkOnOpen": true,
+  "themeCheck.checkOnSave": false,
+
+  // Thunder Client
+  "thunder-client.requestLayout": "Top/Bottom",
+
+  // Window
   "window.confirmSaveUntitledWorkspace": false,
   "window.newWindowProfile": "Default",
-  // Workbench settings
+
+  // Workbench
   "workbench.browser.openLocalhostLinks": false,
   "workbench.colorTheme": "Tokyo Night",
   "workbench.editor.defaultBinaryEditor": "default",
@@ -246,8 +287,8 @@
   "workbench.editor.enablePreviewFromQuickOpen": false,
   "workbench.editor.useModal": "off",
   "workbench.editorAssociations": {
-    "*.svg": "default",
     "*.copilotmd": "vscode.markdown.preview.editor",
+    "*.svg": "default"
   },
   "workbench.iconTheme": "material-icon-theme",
   "workbench.productIconTheme": "material-product-icons",
@@ -258,114 +299,15 @@
   "workbench.tree.indent": 8,
   "workbench.tree.renderIndentGuides": "always",
 
-  // --- Extension Settings ---
-  // Code Highlight settings
-  "color-highlight.markRuler": false,
-  // Editor config
-  "editorconfig.generateAuto": false,
-  // Highlight matching tags
-  "highlight-matching-tag.styles": {
-    "opening": {
-      "left": {
-        "custom": {
-          "borderWidth": "0 0 0 2px",
-          "borderStyle": "solid",
-          "borderColor": "yellow",
-          "borderRadius": "4px",
-          "overviewRulerColor": "white",
-        },
-      },
-      "right": {
-        "custom": {
-          "borderWidth": "0 2px 0 0",
-          "borderStyle": "solid",
-          "borderColor": "yellow",
-          "borderRadius": "4px",
-          "overviewRulerColor": "white",
-        },
-      },
-    },
-  },
-  // Image Preview
-  "gutterpreview.currentColorForSVG": "black",
-  "gutterpreview.imagePreviewMaxHeight": 25,
-  "gutterpreview.imagePreviewMaxWidth": 25,
-  // Material Icon Theme
-  "material-icon-theme.folders.associations": {
-    "ui": "Theme",
-  },
-  // Package JSON Upgrade
-  "package-json-upgrade.majorUpgradeColorOverwrite": "#EE4458",
-  "package-json-upgrade.minorUpgradeColorOverwrite": "#FDE047",
-  "package-json-upgrade.patchUpgradeColorOverwrite": "#22C55E",
-  "projectManager.git.baseFolders": ["C:/Users/subal/Code"],
-  "projectManager.git.maxDepthRecursion": 4,
-  "projectManager.git.ignoredFolders": ["node_modules", "out", "dist", "build", ".next", "vendor"],
-  "projectManager.sortList": "Name",
-  // Tailwind CSS
-  "tailwindCSS.emmetCompletions": true,
-  "tailwindCSS.includeLanguages": {
-    "plaintext": "html",
-  },
-  // Shopify Liquid
-  "themeCheck.checkOnOpen": true,
-  "themeCheck.checkOnChange": true,
-  "themeCheck.checkOnSave": false,
-  // Thunder Client
-  "thunder-client.requestLayout": "Top/Bottom",
-  // OXC Extension Settings
+  // Oxc
   "oxc.enable": false,
-  "oxc.enable.oxfmt": false,
-  "oxc.enable.oxlint": false,
-  "oxc.lint.run": "onType",
-  "oxc.requireConfig": false,
-  "oxc.fixKind": "safe_fix",
-  // Prettier Extension Settings
+  // Prettier
   "prettier.enable": false,
-  "prettier.arrowParens": "always",
-  "prettier.bracketSameLine": false,
-  "prettier.bracketSpacing": true,
-  "prettier.embeddedLanguageFormatting": "auto",
-  "prettier.endOfLine": "lf",
-  "prettier.experimentalOperatorPosition": "start",
-  "prettier.experimentalTernaries": true,
-  "prettier.htmlWhitespaceSensitivity": "css",
-  "prettier.insertPragma": false,
-  "prettier.jsxSingleQuote": false,
-  "prettier.objectWrap": "preserve",
-  "prettier.printWidth": 100,
-  "prettier.proseWrap": "preserve",
-  "prettier.quoteProps": "as-needed",
-  "prettier.requirePragma": false,
-  "prettier.semi": true,
-  "prettier.singleAttributePerLine": true,
-  "prettier.singleQuote": true,
-  "prettier.tabWidth": 2,
-  "prettier.trailingComma": "all",
-  "prettier.useTabs": false,
-  "prettier.vueIndentScriptAndStyle": false,
-  // --- Language Specific Settings ---
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "[html]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-  },
-  "[css][scss]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-  },
-  "[json][jsonc]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-  },
-  "[javascript][javascriptreact]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-  },
-  "[typescript][typescriptreact]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-  },
+  // Language overrides
   "[liquid]": {
-    "editor.defaultFormatter": "Shopify.theme-check-vscode",
+    "editor.defaultFormatter": "Shopify.theme-check-vscode"
   },
-  "chat.plugins.marketplaces": [
-    "github/awesome-copilot#marketplace",
-    "https://github.com/Shopify/shopify-ai-toolkit",
-  ]
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false
+  }
 }
