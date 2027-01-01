@@ -1,6 +1,8 @@
 {
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "oxc.enable.oxlint": false,
+  "oxc.enable.oxfmt": false,
   "biome.enabled": true,
   "biome.requireConfiguration": true,
   "editor.formatOnPaste": false,

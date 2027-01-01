@@ -2,9 +2,8 @@
 
 My VS Code setup for JavaScript, TypeScript, React, Next.js and Shopify Liquid.
 
-Install the extensions once, then choose **one workspace setup per project**. The user settings
-leave Biome, ESLint, Oxc, Prettier and format on save off. A project's `.vscode/settings.json` turns
-on the tools it needs.
+Install the extensions once. Biome and Oxlint provide diagnostics when they find a project config.
+Choose **one workspace setup per project** to enable formatting and fixes on save.
 
 ## Set up VS Code once
 
@@ -23,6 +22,26 @@ on the tools it needs.
 
 For Shopify themes, install the Shopify Liquid extension (`Shopify.theme-check-vscode`). It remains
 the formatter for Liquid files. Theme Check runs when you open or edit a file.
+
+## Automatic activation
+
+Keep the extensions enabled in VS Code. When updating an existing setup, remove the old `oxc.enable`
+setting from both user and workspace settings. It overrides the separate Oxlint and Oxfmt switches.
+Replace any old `oxc.requireConfig: false` setting with `true`.
+
+With just the user settings and no workspace overrides, opening a project gives you the following
+behavior.
+
+| Configuration found                                                            | What runs                                                                    |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| Neither linter has a config                                                    | Biome and Oxlint stay idle.                                                  |
+| `biome.json` or `biome.jsonc`                                                  | Biome provides diagnostics.                                                  |
+| `.oxlintrc.json`, `.oxlintrc.jsonc`, `oxlint.config.ts` or `oxlint.config.mts` | Oxlint reports issues as you type.                                           |
+| Both linter configs                                                            | Both can run. Choose a preset below to keep only the selected linter active. |
+| Only `.oxfmtrc.json`                                                           | Oxfmt stays off until enabled in the workspace.                              |
+
+Oxlint searches the workspace, including subfolders. A nested config can therefore start Oxlint when
+you open a monorepo. ESLint, Prettier, Oxfmt and format on save stay off in user settings.
 
 ## Choose a project setup
 
@@ -64,18 +83,23 @@ runs on save. Prettier handles formatting, including JS, JSX, TS and TSX.
 
 ### Oxc
 
-Install `oxc.oxc-vscode`. The workspace enables both Oxlint and Oxfmt. Oxlint reports issues as you
-type and limits automatic fixes to `safe_fix`. The extension can start without an Oxlint config. To
-require one, set `oxc.requireConfig` to `true` in the workspace.
+Install `oxc.oxc-vscode`. Copy these two files to the **project root**, alongside `package.json`.
+Keep their leading dots. Merge any existing project rules before replacing a file.
+
+| File                                   | Purpose                                                                                                                           |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| [.oxlintrc.json](./oxc/.oxlintrc.json) | JS, TypeScript, React, Next.js and accessibility rules, with overrides for tests, stories, declarations and Next.js routes.       |
+| [.oxfmtrc.json](./oxc/.oxfmtrc.json)   | Two-space indentation, 100-column wrapping, single quotes in JS, double quotes in JSX, import sorting and Tailwind class sorting. |
+
+The [Oxc workspace settings](./oxc/settings.json) disable Biome and enable Oxfmt for the listed
+languages. Oxlint still requires a lint config. On manual save, Oxlint applies only safe fixes and
+Oxfmt formats the file. Oxfmt can run with defaults if its config is missing.
 
 ```sh
 npm install -D oxlint oxfmt
 npx oxlint .
 npx oxfmt --check .
 ```
-
-The [oxc](./oxc/) folder contains editor settings and extension recommendations. Keep any project
-rules in the project's own Oxlint and Oxfmt configuration files.
 
 ### Prettier
 

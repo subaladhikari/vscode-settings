@@ -1,6 +1,9 @@
 {
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "biome.enabled": false,
+  "oxc.enable.oxlint": false,
+  "oxc.enable.oxfmt": false,
   "prettier.enable": true,
   "prettier.requireConfig": true,
   "eslint.enable": true,

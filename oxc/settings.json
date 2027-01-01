@@ -1,11 +1,11 @@
 {
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
-  "oxc.enable": true,
+  "biome.enabled": false,
   "oxc.enable.oxfmt": true,
   "oxc.enable.oxlint": true,
   "oxc.lint.run": "onType",
-  "oxc.requireConfig": false,
+  "oxc.requireConfig": true,
   "oxc.fixKind": "safe_fix",
   "editor.formatOnPaste": false,
   "editor.formatOnSave": true,

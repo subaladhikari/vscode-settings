@@ -302,11 +302,19 @@
   "workbench.tree.indent": 8,
   "workbench.tree.renderIndentGuides": "always",
 
-  // Enable project tools in workspace settings.
-  "biome.enabled": false,
+  // Biome and Oxlint wait for project configuration.
+  "biome.enabled": true,
+  "biome.requireConfiguration": true,
+  "oxc.enable.oxlint": true,
+  "oxc.requireConfig": true,
+  "oxc.lint.run": "onType",
+  "oxc.fixKind": "safe_fix",
+
+  // Enable these tools in workspace settings.
+  "oxc.enable.oxfmt": false,
   "eslint.enable": false,
-  "oxc.enable": false,
   "prettier.enable": false,
+  "prettier.requireConfig": true,
 
   // Language overrides
   "[liquid]": {
