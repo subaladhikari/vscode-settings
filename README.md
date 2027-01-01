@@ -12,18 +12,19 @@ Choose **one workspace setup per project** to enable formatting and fixes on sav
 | [vscode/](./vscode/)                                       | VS Code user settings and keyboard shortcuts for your active profile                                                                |
 | [biome/](./biome/), [eslint/](./eslint/) or [oxc/](./oxc/) | One preset per project. Put `settings.json` and `extensions.json` in `.vscode/`. Put the selected tool configs in the project root. |
 | [prettier/](./prettier/)                                   | Project root for projects using Prettier                                                                                            |
-| [root/](./root/)                                           | Your home directory for Git and Windows Git Bash settings                                                                           |
+| [root/](./root/)                                           | Your home directory for Git, Windows Git Bash or macOS Zsh settings                                                                 |
+| [shared/](./shared/)                                       | Team commit instructions and a workspace setting for any project preset                                                             |
 | [agents/](./agents/)                                       | Project root for the coding assistant you use                                                                                       |
 | [instructions/](./instructions/)                           | Custom instructions field in your assistant's preferences                                                                           |
 
 ## Set up VS Code once
 
 1. Run **Preferences: Open User Settings (JSON)** from the Command Palette. Merge
-   [vscode/settings.json](./vscode/settings.json) into that file.
-2. Adjust `projectManager.git.baseFolders` and the Windows Git Bash path for your machine. The
-   appearance settings use [Tokyo Night Web](https://github.com/subaladhikari/vscode-theme),
-   Cascadia Code NF, Material Icon Theme and Material Product Icons. Install them or select your
-   own.
+   [settings.win.json](./vscode/settings.win.json) or
+   [settings.mac.json](./vscode/settings.mac.json) into your user settings.
+2. Adjust `projectManager.git.baseFolders`, your terminal profile and font names for your machine.
+   The presets use [Tokyo Night Web](https://github.com/subaladhikari/vscode-theme), Material Icon
+   Theme and Material Product Icons. Install them or select your own.
 3. Run **Preferences: Open Keyboard Shortcuts (JSON)**. Merge the entries from
    [keyboard.win.json](./vscode/keyboard.win.json) or
    [keyboard.mac.json](./vscode/keyboard.mac.json) into the existing array. VS Code reads the
@@ -172,23 +173,55 @@ project configuration ahead of VS Code formatting options. For example, change `
 
 ## Generate Git commit messages
 
-The [user settings](./vscode/settings.json) include
-`github.copilot.chat.commitMessageGeneration.instructions`. Sign in to GitHub Copilot in VS Code,
-open **Source Control**, stage the changes you want to commit and select the sparkle icon beside the
-commit message box. Review the draft before committing.
+Both personal settings files include commit instructions. To share the same conventions with a team,
+use the two files in [shared/](./shared/). They work with any of the workspace presets above.
 
-The instructions ask for a Conventional Commits subject with an imperative summary of up to 50
-characters. The body explains the reason and impact in up to four emoji-ended bullets under 300
-characters total. Issue and breaking-change footers are included only when applicable.
+### Set up a team repository
+
+1. Open the team repository root in VS Code. Copy
+   [commit-instructions.md](./shared/.github/commit-instructions.md) to
+   `.github/commit-instructions.md` at that root.
+2. Copy [settings.json](./shared/.vscode/settings.json) to `.vscode/settings.json`. If the workspace
+   already has settings, merge only the following property into its existing JSON object. Keep your
+   formatter and linter settings intact.
+
+   ```json
+   {
+     "github.copilot.chat.commitMessageGeneration.instructions": [
+       { "file": ".github/commit-instructions.md" }
+     ]
+   }
+   ```
+
+3. Commit both destination files to the team repository. The path is relative to the open workspace
+   root. Leave the `shared/` wrapper in this template repository.
+
+### Generate and review a message
+
+Sign in to GitHub Copilot in VS Code, open **Source Control**, stage the changes and select the
+sparkle icon beside the commit message box. Review the draft before committing.
+
+The instructions ask for a Conventional Commits subject, a short explanation of impact and footers
+only when applicable. For example, a checkout fix might produce this draft.
+
+```text
+fix(checkout): prevent duplicate submissions
+
+- Keep a second click from placing another order while payment is pending 🛒
+```
+
+Edit `.github/commit-instructions.md` to change the team convention. These instructions guide
+Copilot's drafts. They do not validate commits or require teammates to install a snippet.
 
 ## Git, shell and repository files
 
-| File                                 | How to use it                                                                                                                                                                                           |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [root/.gitconfig](./root/.gitconfig) | Review the name, email and Windows SSH path before merging into `~/.gitconfig`. The editor, diff and merge commands require `code` on your PATH.                                                        |
-| [root/win.bashrc](./root/win.bashrc) | Merge into `~/.bashrc` in Windows Git Bash. Restart the shell or run `source ~/.bashrc` for Git aliases and a prompt showing the branch and Node version. Check for an existing `PROMPT_COMMAND` first. |
-| [.editorconfig](./.editorconfig)     | Copy to the project root and install `EditorConfig.EditorConfig`. Sets UTF-8, LF, two-space indentation and a final newline. Preserves Markdown trailing spaces.                                        |
-| [.gitignore](./.gitignore)           | Merge the Node dependency exclusions into the project's existing `.gitignore`.                                                                                                                          |
+| File                                                                           | How to use it                                                                                                                                                                                           |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [win.gitconfig](./root/win.gitconfig) or [mac.gitconfig](./root/mac.gitconfig) | Merge the matching file into `~/.gitconfig`. Review the name, email and OS-specific paths first.                                                                                                        |
+| [mac.zshrc](./root/mac.zshrc)                                                  | Merge into `~/.zshrc`. Check the pyenv, fnm and Homebrew plugin paths before restarting Zsh.                                                                                                            |
+| [root/win.bashrc](./root/win.bashrc)                                           | Merge into `~/.bashrc` in Windows Git Bash. Restart the shell or run `source ~/.bashrc` for Git aliases and a prompt showing the branch and Node version. Check for an existing `PROMPT_COMMAND` first. |
+| [.editorconfig](./.editorconfig)                                               | Copy to the project root and install `EditorConfig.EditorConfig`. Sets UTF-8, LF, two-space indentation and a final newline. Preserves Markdown trailing spaces.                                        |
+| [.gitignore](./.gitignore)                                                     | Merge the Node dependency exclusions into the project's existing `.gitignore`.                                                                                                                          |
 
 ## Coding assistants
 
@@ -202,7 +235,7 @@ project instructions.
 | Claude Code                               | [CLAUDE.md](./agents/CLAUDE.md) | `CLAUDE.md` in the project root |
 
 If you use both tools, keep both copies in sync. Copilot's Source Control button uses the
-[commit message instructions](#generate-git-commit-messages) in VS Code user settings.
+[commit message instructions](#generate-git-commit-messages) configured in VS Code.
 
 ## Personal instructions
 
