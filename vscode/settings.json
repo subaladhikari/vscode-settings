@@ -6,7 +6,10 @@
   "chat.editor.fontSize": 12,
   "chat.fontSize": 14,
   "chat.notifyWindowOnResponseReceived": "off",
-  "chat.plugins.marketplaces": ["github/awesome-copilot#marketplace", "https://github.com/Shopify/shopify-ai-toolkit"],
+  "chat.plugins.marketplaces": [
+    "github/awesome-copilot#marketplace",
+    "https://github.com/Shopify/shopify-ai-toolkit"
+  ],
   "chat.tips.enabled": false,
   "chat.viewSessions.orientation": "stacked",
 
@@ -281,7 +284,7 @@
 
   // Workbench
   "workbench.browser.openLocalhostLinks": false,
-  "workbench.colorTheme": "Tokyo Night",
+  "workbench.colorTheme": "Tokyo Night Web",
   "workbench.editor.defaultBinaryEditor": "default",
   "workbench.editor.empty.hint": "hidden",
   "workbench.editor.enablePreviewFromQuickOpen": false,
