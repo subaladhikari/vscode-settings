@@ -1,17 +1,15 @@
 {
-  "name": "theme",
-  "displayName": "Theme",
-  "description": "A clean Visual Studio Code theme that celebrates the lights of Downtown Tokyo at night modified by subaladhikari01@gmail.com",
+  "name": "theme-tokyo-night",
+  "displayName": "Theme - Tokyo Night",
+  "description": "A dark theme for web development with semantic highlighting for JavaScript and TypeScript.",
   "version": "1.0.0",
   "publisher": "subal",
   "license": "MIT",
   "keywords": [
     "theme",
-    "contrast",
     "dark",
-    "light",
     "tokyo",
-    "clean"
+    "night"
   ],
   "icon": "icon.png",
   "homepage": "https://github.com/subaladhikari/vscode-settings/subal.theme-1.0.0",
@@ -26,12 +24,11 @@
     "color": "#1f2335",
     "theme": "dark"
   },
-  "engines": {
-    "vscode": "^1.70.0"
-  },
+	"engines": {
+		"vscode": "^1.85.0"
+	},
   "categories": [
-    "Themes",
-    "Other"
+    "Themes"
   ],
   "contributes": {
     "themes": [
@@ -45,5 +42,8 @@
 	"scripts": {
 		"package": "vsce package",
 		"publish": "vsce publish"
+	},
+  "__metadata": {
+		"size": 70994
 	}
 }
