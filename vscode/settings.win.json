@@ -286,9 +286,6 @@
   "themeCheck.checkOnOpen": true,
   "themeCheck.checkOnSave": false,
 
-  // Thunder Client
-  "thunder-client.requestLayout": "Top/Bottom",
-
   // Window
   "window.confirmSaveUntitledWorkspace": false,
   "window.newWindowProfile": "Default",

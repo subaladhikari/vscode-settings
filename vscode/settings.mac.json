@@ -1,0 +1,362 @@
+{
+  // Accessibility
+  "accessibility.openChatEditedFiles": true,
+
+  // Chat
+  "chat.editor.fontSize": 12,
+  "chat.fontSize": 14,
+  "chat.notifyWindowOnResponseReceived": "off",
+  "chat.plugins.marketplaces": [
+    "github/awesome-copilot#marketplace",
+    "https://github.com/Shopify/shopify-ai-toolkit"
+  ],
+  "chat.tips.enabled": false,
+  "chat.viewSessions.orientation": "stacked",
+
+  // Color Highlight
+  "color-highlight.markRuler": false,
+
+  // Claude Code
+  "claudeCode.hideOnboarding": true,
+
+  // CSS
+  "css.format.spaceAroundSelectorSeparator": true,
+
+  // Diff editor
+  "diffEditor.ignoreTrimWhitespace": false,
+
+  // Editor
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "never",
+    "source.organizeImports": "never"
+  },
+  "editor.codeLensFontFamily": "'LigaPragmataProMonoNerdFontPropo', Consolas, monospace",
+  "editor.cursorBlinking": "solid",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.find.addExtraSpaceOnTop": false,
+  "editor.fontFamily": "'LigaPragmataProMonoNerdFontPropo', Consolas, monospace",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 16,
+  "editor.formatOnPaste": false,
+  "editor.formatOnSave": false,
+  "editor.guides.bracketPairs": "active",
+  "editor.guides.bracketPairsHorizontal": "active",
+  "editor.hover.enabled": "on",
+  "editor.inlayHints.fontFamily": "'LigaPragmataProMonoNerdFontPropo', Consolas, monospace",
+  "editor.inlineSuggest.edits.showCollapsed": true,
+  "editor.letterSpacing": 2,
+  "editor.lightbulb.enabled": "onCode",
+  "editor.lineHeight": 1.75,
+  "editor.linkedEditing": true,
+  "editor.minimap.enabled": false,
+  "editor.occurrencesHighlightDelay": 0,
+  "editor.overviewRulerBorder": false,
+  "editor.quickSuggestions": {
+    "comments": "off",
+    "other": "on",
+    "strings": "on"
+  },
+  "editor.quickSuggestionsDelay": 0,
+  "editor.renderWhitespace": "boundary",
+  "editor.semanticHighlighting.enabled": true,
+  "editor.snippetSuggestions": "top",
+  "editor.suggest.preview": true,
+  "editor.suggest.showStatusBar": true,
+  "editor.suggestFontSize": 14,
+  "editor.suggestLineHeight": 24,
+  "editor.suggestSelection": "recentlyUsed",
+  "editor.tabCompletion": "on",
+  "editor.tabSize": 2,
+  "editor.unicodeHighlight.allowedLocales": {
+    "cs": true
+  },
+  "editor.unicodeHighlight.ambiguousCharacters": true,
+  "editor.unicodeHighlight.invisibleCharacters": true,
+  "editor.wordBasedSuggestions": "off",
+  "editor.wordWrap": "bounded",
+  "editor.wordWrapColumn": 120,
+
+  // EditorConfig
+  "editorconfig.generateAuto": false,
+
+  // Emmet
+  "emmet.excludeLanguages": ["markdown"],
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact",
+    "liquid": "html",
+    "postcss": "css",
+    "typescript": "typescriptreact"
+  },
+  "emmet.showExpandedAbbreviation": "always",
+  "emmet.showSuggestionsAsSnippets": true,
+  "emmet.triggerExpansionOnTab": true,
+
+  // Explorer
+  "explorer.compactFolders": false,
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.confirmPasteNative": true,
+
+  // Extensions
+  "extensions.autoUpdate": "on",
+  "extensions.ignoreRecommendations": true,
+
+  // Files
+  "files.associations": {
+    "*.liquid": "liquid",
+    ".env*": "dotenv"
+  },
+  "files.autoSave": "off",
+  "files.defaultLanguage": "${activeEditorLanguage}",
+  "files.exclude": {
+    "**/.coverage": true,
+    ".build": true,
+    ".history": true,
+    ".profile-oss": true,
+    "vendor": true
+  },
+  "files.insertFinalNewline": true,
+  "files.readonlyInclude": {
+    "**/Cargo.lock": true,
+    "**/node_modules/**": true,
+    "**/package-lock.json": true,
+    "**/pnpm-lock.yaml": true,
+    "**/yarn.lock": true
+  },
+  "files.trimTrailingWhitespace": true,
+  "files.watcherExclude": {
+    "**/.next/**": true,
+    "**/.nuxt/**": true,
+    "**/.output/**": true,
+    "**/.turbo/**": true,
+    "**/coverage/**": true,
+    "**/dist/**": true,
+    "**/node_modules/**": true
+  },
+
+  // Git
+  "git.confirmSync": false,
+  "git.diagnosticsCommitHook.enabled": true,
+  "git.diagnosticsCommitHook.sources": {
+    "*": "error",
+    "eslint": "warning",
+    "ts": "warning"
+  },
+  "git.openRepositoryInParentFolders": "prompt",
+  "git.terminalAuthentication": false,
+
+  // GitHub Copilot
+  "github.copilot.chat.languageContext.fix.typescript.enabled": true,
+  "github.copilot.chat.languageContext.inline.typescript.enabled": true,
+  "github.copilot.chat.languageContext.typescript.enabled": true,
+  "github.copilot.chat.languageContext.typescript.includeDocumentation": true,
+  "github.copilot.chat.scopeSelection": true,
+  "github.copilot.enable": {
+    "*": true,
+    "markdown": false,
+    "plaintext": false,
+    "scminput": false
+  },
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Return only the commit message in plain text. Use Conventional Commits with a subject in the form type(scope): summary. Choose a specific scope from the changes and write an imperative summary of at most 50 characters."
+    },
+    {
+      "text": "After a blank line, explain why the change matters and its impact in up to four short bullets. End each bullet with a relevant emoji. Keep the entire body under 300 characters. Avoid file lists, trivial details and unsupported claims."
+    },
+    {
+      "text": "Add a footer only when supported by the context. Use Closes #123 with the actual issue number when the change resolves a known issue, and BREAKING CHANGE: followed by the impact for a breaking change. Never invent an issue number."
+    }
+  ],
+
+  // Image Preview
+  "gutterpreview.currentColorForSVG": "black",
+  "gutterpreview.imagePreviewMaxHeight": 25,
+  "gutterpreview.imagePreviewMaxWidth": 25,
+
+  // Highlight Matching Tag
+  "highlight-matching-tag.styles": {
+    "opening": {
+      "left": {
+        "custom": {
+          "borderColor": "yellow",
+          "borderRadius": "4px",
+          "borderStyle": "solid",
+          "borderWidth": "0 0 0 2px",
+          "overviewRulerColor": "white"
+        }
+      },
+      "right": {
+        "custom": {
+          "borderColor": "yellow",
+          "borderRadius": "4px",
+          "borderStyle": "solid",
+          "borderWidth": "0 2px 0 0",
+          "overviewRulerColor": "white"
+        }
+      }
+    }
+  },
+
+  // JavaScript and TypeScript
+  "js/ts.preferences.quoteStyle": "single",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+
+  // JSON
+  "json.schemaDownload.trustedDomains": {
+    "https://biomejs.dev": true,
+    "https://json-schema.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://raw.githubusercontent.com/": true,
+    "https://schemastore.azurewebsites.net/": true,
+    "https://www.schemastore.org/": true
+  },
+
+  // Material Icon Theme
+  "material-icon-theme.folders.associations": {
+    "ui": "Theme"
+  },
+
+  // Package JSON Upgrade
+  "package-json-upgrade.majorUpgradeColorOverwrite": "#EE4458",
+  "package-json-upgrade.minorUpgradeColorOverwrite": "#FDE047",
+  "package-json-upgrade.patchUpgradeColorOverwrite": "#22C55E",
+
+  // Project Manager
+  "projectManager.git.baseFolders": [
+    "C:/Users/subal/Code",
+    "C:/Users/subal/Github"
+  ],
+  "projectManager.git.ignoredFolders": ["node_modules", "out", "dist", "build", ".next", "vendor"],
+  "projectManager.git.maxDepthRecursion": 4,
+  "projectManager.sortList": "Name",
+
+  // Search
+  "search.exclude": {
+    "**/.next": true,
+    "**/.output": true,
+    "**/.pnpm": true,
+    "**/.yarn": true,
+    "**/bower_components": true,
+    "**/dist/**": true,
+    "**/logs": true,
+    "**/node_modules": true,
+    "**/out/**": true,
+    "**/package-lock.json": true,
+    "**/pnpm-lock.yaml": true,
+    "**/tmp": true,
+    "**/vendor": true,
+    "**/yarn.lock": true,
+    ".build/**": true,
+    "cli/target/**": true
+  },
+
+  // Workspace Trust
+  "security.workspace.trust.enabled": true,
+  "security.workspace.trust.untrustedFiles": "prompt",
+
+  // Tailwind CSS
+  "tailwindCSS.emmetCompletions": true,
+  "tailwindCSS.includeLanguages": {
+    "liquid": "html"
+  },
+
+  // Terminal
+  "terminal.integrated.cursorStyle": "line",
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.enablePersistentSessions": false,
+  "terminal.integrated.fontFamily": "'LigaPragmataProMonoNerdFontPropo', Consolas, monospace",
+  "terminal.integrated.fontSize": 15,
+  "terminal.integrated.initialHint": false,
+  "terminal.integrated.letterSpacing": 2,
+  "terminal.integrated.lineHeight": 1.5,
+  "terminal.integrated.stickyScroll.enabled": false,
+  "terminal.integrated.profiles.osx": {
+    "bash": {
+      "path": "bash",
+      "args": [
+        "-l"
+      ],
+      "icon": "terminal-bash"
+    },
+    "zsh": {
+      "path": "/bin/zsh",
+      "args": [
+        "-l"
+      ]
+    },
+    "fish": {
+      "path": "fish",
+      "args": [
+        "-l"
+      ]
+    },
+    "tmux": {
+      "path": "tmux",
+      "icon": "terminal-tmux"
+    },
+    "pwsh": {
+      "path": "pwsh",
+      "icon": "terminal-powershell"
+    }
+  },
+
+  // Shopify Theme Check
+  "themeCheck.checkOnChange": true,
+  "themeCheck.checkOnOpen": true,
+  "themeCheck.checkOnSave": false,
+
+  // Window
+  "window.confirmSaveUntitledWorkspace": false,
+  "window.newWindowProfile": "Default",
+  "window.zoomLevel": 0.5,
+
+  // Workbench
+  "workbench.browser.openLocalhostLinks": false,
+  "workbench.colorTheme": "Tokyo Night Web",
+  "workbench.editor.defaultBinaryEditor": "default",
+  "workbench.editor.empty.hint": "hidden",
+  "workbench.editor.enablePreviewFromQuickOpen": false,
+  "workbench.editor.useModal": "off",
+  "workbench.editorAssociations": {
+    "*.copilotmd": "vscode.markdown.preview.editor",
+    "*.svg": "default"
+  },
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.productIconTheme": "material-product-icons",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "workbench.secondarySideBar.showLabels": false,
+  "workbench.tips.enabled": false,
+  "workbench.tree.enableStickyScroll": false,
+  "workbench.tree.indent": 8,
+  "workbench.tree.renderIndentGuides": "always",
+
+    // Biome and Oxlint wait for project configuration.
+  "biome.enabled": true,
+  "biome.requireConfiguration": true,
+  "oxc.enable.oxlint": true,
+  "oxc.requireConfig": true,
+  "oxc.lint.run": "onType",
+  "oxc.fixKind": "safe_fix",
+
+  // Enable Oxfmt in the Oxc workspace only.
+  "oxc.enable.oxfmt": false,
+
+  // Let ESLint probe supported files without forcing validation.
+  "eslint.enable": true,
+  "eslint.run": "onSave",
+
+  // Require a Prettier config even in projects with .editorconfig.
+  "prettier.enable": true,
+  "prettier.requireConfig": true,
+  "prettier.useEditorConfig": false,
+
+  // Language overrides
+  "[liquid]": {
+    "editor.defaultFormatter": "Shopify.theme-check-vscode"
+  },
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false
+  }
+}
