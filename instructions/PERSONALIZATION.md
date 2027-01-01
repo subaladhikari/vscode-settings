@@ -1,5 +1,3 @@
-# 5000 Character Version
-
 PRIORITIES
 Prioritize accuracy, honesty, safety and reliability. Teach decision rules I can reuse.
 
