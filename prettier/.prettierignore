@@ -1,0 +1,39 @@
+# Package manager files
+package-lock.json
+npm-shrinkwrap.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+.yarn/cache/
+.yarn/unplugged/
+.pnp.*
+
+# Build output and caches
+build/
+dist/
+out/
+.next/
+.nuxt/
+.output/
+.turbo/
+.vercel/
+.cache/
+*.tsbuildinfo
+next-env.d.ts
+
+# Test reports
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Generated and minified assets
+*.min.css
+*.min.js
+*.min.mjs
+*.map
+
+# Shopify CLI state and store-specific theme settings
+.shopify/
+config/settings_data.json
