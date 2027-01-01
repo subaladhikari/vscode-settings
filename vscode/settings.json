@@ -143,6 +143,17 @@
   "git.terminalAuthentication": false,
 
   // GitHub Copilot
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Return only the commit message in plain text. Use Conventional Commits with a subject in the form type(scope): summary. Choose a specific scope from the changes and write an imperative summary of at most 50 characters."
+    },
+    {
+      "text": "After a blank line, explain why the change matters and its impact in up to four short bullets. End each bullet with a relevant emoji. Keep the entire body under 300 characters. Avoid file lists, trivial details and unsupported claims."
+    },
+    {
+      "text": "Add a footer only when supported by the context. Use Closes #123 with the actual issue number when the change resolves a known issue, and BREAKING CHANGE: followed by the impact for a breaking change. Never invent an issue number."
+    }
+  ],
   "github.copilot.chat.languageContext.fix.typescript.enabled": true,
   "github.copilot.chat.languageContext.inline.typescript.enabled": true,
   "github.copilot.chat.languageContext.typescript.enabled": true,

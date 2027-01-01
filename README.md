@@ -137,20 +137,16 @@ Edit `prettier.config.mjs` to change the style for both the editor and CLI. The 
 project configuration ahead of VS Code formatting options. For example, change `proseWrap` from
 `'always'` to `'preserve'` to keep existing Markdown line breaks.
 
-## Snippets
+## Generate Git commit messages
 
-Run **Snippets: Configure Snippets** in VS Code and open a user snippet file to locate the active
-profile's snippets folder. Copy the files below into that folder, merging any existing entries. Type
-a prefix in a matching file and select the suggestion.
+The [user settings](./vscode/settings.json) include
+`github.copilot.chat.commitMessageGeneration.instructions`. Sign in to GitHub Copilot in VS Code,
+open **Source Control**, stage the changes you want to commit and select the sparkle icon beside the
+commit message box. Review the draft before committing.
 
-| File                                                                | Examples                                                                        |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [css.code-snippets](./snippets/css.code-snippets)                   | CSS and SCSS media queries, mixins and selectors (`media`, `mixin`)             |
-| [global.code-snippets](./snippets/global.code-snippets)             | JS and TS imports, array operations and logging (`imp`, `arraymap`, `clog`)     |
-| [react.code-snippets](./snippets/react.code-snippets)               | Components and hooks (`rfc`, `useState`)                                        |
-| [next.code-snippets](./snippets/next.code-snippets)                 | Next.js pages, layouts and routes (`nextpage`, `nextlayout`)                    |
-| [liquid.json](./snippets/liquid.json)                               | Shopify tags, filters and section settings (`render`, `_schema`)                |
-| [instructions.code-snippets](./snippets/instructions.code-snippets) | JSON and JSONC instruction templates (`instruction-review`, `instruction-test`) |
+The instructions ask for a Conventional Commits subject with an imperative summary of up to 50
+characters. The body explains the reason and impact in up to four emoji-ended bullets under 300
+characters total. Issue and breaking-change footers are included only when applicable.
 
 ## Git, shell and repository files
 
