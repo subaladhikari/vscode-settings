@@ -2,7 +2,7 @@
 
 My VS Code setup for JavaScript, TypeScript, React, Next.js and Shopify Liquid.
 
-Install the extensions once. Biome and Oxlint provide diagnostics when they find a project config.
+Install the extensions once. The user settings let each tool check the project before it runs.
 Choose **one workspace setup per project** to enable formatting and fixes on save.
 
 ## Set up VS Code once
@@ -27,21 +27,28 @@ the formatter for Liquid files. Theme Check runs when you open or edit a file.
 
 Keep the extensions enabled in VS Code. When updating an existing setup, remove the old `oxc.enable`
 setting from both user and workspace settings. It overrides the separate Oxlint and Oxfmt switches.
-Replace any old `oxc.requireConfig: false` setting with `true`.
+Replace any old `oxc.requireConfig: false` setting with `true`. Remove old `eslint.validate` arrays
+from user and workspace settings to let ESLint probe files. An explicit list overrides probing.
 
 With just the user settings and no workspace overrides, opening a project gives you the following
 behavior.
 
-| Configuration found                                                            | What runs                                                                    |
-| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| Neither linter has a config                                                    | Biome and Oxlint stay idle.                                                  |
-| `biome.json` or `biome.jsonc`                                                  | Biome provides diagnostics.                                                  |
-| `.oxlintrc.json`, `.oxlintrc.jsonc`, `oxlint.config.ts` or `oxlint.config.mts` | Oxlint reports issues as you type.                                           |
-| Both linter configs                                                            | Both can run. Choose a preset below to keep only the selected linter active. |
-| Only `.oxfmtrc.json`                                                           | Oxfmt stays off until enabled in the workspace.                              |
+| Configuration found                                                            | What runs                                                                      |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| No tool config                                                                 | Biome and Oxlint stay idle. ESLint may probe files. Prettier skips formatting. |
+| `biome.json` or `biome.jsonc`                                                  | Biome provides diagnostics.                                                    |
+| `.oxlintrc.json`, `.oxlintrc.jsonc`, `oxlint.config.ts` or `oxlint.config.mts` | Oxlint reports issues as you type.                                             |
+| ESLint installed and a matching config such as `eslint.config.js`              | ESLint checks supported files on save.                                         |
+| `.prettierrc`, `prettier.config.mjs` or a `prettier` field in `package.json`   | Select Prettier with **Format Document With...** to format manually.           |
+| Only `.oxfmtrc.json`                                                           | Oxfmt stays off until enabled in the workspace.                                |
 
-Oxlint searches the workspace, including subfolders. A nested config can therefore start Oxlint when
-you open a monorepo. ESLint, Prettier, Oxfmt and format on save stay off in user settings.
+ESLint has no `requireConfig` switch. Probing checks file support and may log a missing config.
+Oxlint searches subfolders, so a nested config can start Oxlint in a monorepo. Multiple linters can
+run when their configs coexist. Each preset below disables competing tools.
+
+Format on save stays off globally. The Prettier extension ignores `.editorconfig` so that file alone
+cannot enable formatting. This also means the extension skips EditorConfig values alongside a
+Prettier config. The separate EditorConfig extension still works.
 
 ## Choose a project setup
 
@@ -75,8 +82,8 @@ npx biome check .
 
 Install `dbaeumer.vscode-eslint` and `esbenp.prettier-vscode`. Keep the project's ESLint config and
 plugins. For a new project, run `npm init @eslint/config@latest` to generate them. This repository
-provides the editor settings only for ESLint. The languages listed in `eslint.validate` still need
-matching support in your project's ESLint config.
+provides the editor settings only for ESLint. The workspace uses `eslint.probe` to check which of
+the listed languages your ESLint config supports.
 
 Follow the [Prettier setup](#prettier) below, then run `npx eslint .` to check the project. ESLint
 runs on save. Prettier handles formatting, including JS, JSX, TS and TSX.
@@ -113,13 +120,14 @@ npm install -D prettier@3
 npx prettier --check .
 ```
 
-For Prettier alone, install `esbenp.prettier-vscode` and merge this into `.vscode/settings.json`.
-The ESLint preset already includes these settings.
+To format on save with Prettier, install `esbenp.prettier-vscode` and merge this into
+`.vscode/settings.json`. The ESLint preset already includes these settings.
 
 ```json
 {
   "prettier.enable": true,
   "prettier.requireConfig": true,
+  "prettier.useEditorConfig": false,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true
 }

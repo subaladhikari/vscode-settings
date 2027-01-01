@@ -310,11 +310,17 @@
   "oxc.lint.run": "onType",
   "oxc.fixKind": "safe_fix",
 
-  // Enable these tools in workspace settings.
+  // Enable Oxfmt in the Oxc workspace only.
   "oxc.enable.oxfmt": false,
-  "eslint.enable": false,
-  "prettier.enable": false,
+
+  // Let ESLint probe supported files without forcing validation.
+  "eslint.enable": true,
+  "eslint.run": "onSave",
+
+  // Require a Prettier config even in projects with .editorconfig.
+  "prettier.enable": true,
   "prettier.requireConfig": true,
+  "prettier.useEditorConfig": false,
 
   // Language overrides
   "[liquid]": {

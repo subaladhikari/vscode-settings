@@ -5,6 +5,8 @@
   "oxc.enable.oxfmt": false,
   "biome.enabled": true,
   "biome.requireConfiguration": true,
+  "eslint.enable": false,
+  "prettier.enable": false,
   "editor.formatOnPaste": false,
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
