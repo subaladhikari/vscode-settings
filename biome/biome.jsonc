@@ -4,6 +4,7 @@
     "ignoreUnknown": true,
     "includes": [
       "**",
+      "!!**/config/settings_data.json",
       "!!**/dist",
       "!!**/build",
       "!!**/out",
@@ -250,9 +251,6 @@
         "useHookAtTopLevel": "error",
         "useJsxKeyInIterable": "error",
 
-        /** ------------------------ Next.js Rules ------------------------ **/
-        "noNextAsyncClientComponent": "error",
-
         /** ------------------------ CSS Rules ------------------------ **/
         "noInvalidDirectionInLinearGradient": "error",
         "noInvalidGridAreas": "error",
@@ -280,14 +278,9 @@
         "noDelete": "error",
         "noDynamicNamespaceImportAccess": "error",
         "noNamespaceImport": "error",
-        "noUnwantedPolyfillio": "error",
-        "useGoogleFontPreconnect": "error",
         "useTopLevelRegex": "error",
         "noAwaitInLoops": "off",
-        "noReExportAll": "off",
-
-        /** ------------------------ Next.js Rules ------------------------ **/
-        "noImgElement": "error"
+        "noReExportAll": "off"
       },
       "security": {
         /** ------------------------ JavaScript Rules ------------------------ **/
@@ -392,9 +385,6 @@
         /** ------------------------ React Rules ------------------------ **/
         "useReactFunctionComponents": "error",
 
-        /** ------------------------ Next.js Rules ------------------------ **/
-        "noHeadElement": "error",
-
         /** ------------------------ Test Rules ------------------------ **/
         "noDoneCallback": "error"
       },
@@ -465,7 +455,6 @@
         "useDefaultSwitchClauseLast": "error",
         "useErrorMessage": "error",
         "useGetterReturn": "error",
-        "useGoogleFontDisplay": "error",
         "useGuardForIn": "error",
         "useIsArray": "error",
         "useIterableCallbackReturn": "error",
@@ -487,10 +476,6 @@
         "noReactForwardRef": "error",
         "noSuspiciousSemicolonInJsx": "error",
         "noReactSpecificProps": "off",
-
-        /** ------------------------ Next.js Rules ------------------------ **/
-        "noDocumentImportInPage": "error",
-        "noHeadImportInDocument": "error",
 
         /** ------------------------ CSS Rules ------------------------ **/
         "noDuplicateAtImportRules": "error",
@@ -525,7 +510,8 @@
       "jsxQuoteStyle": "double",
       "quoteProperties": "asNeeded",
       "semicolons": "always",
-      "trailingCommas": "es5"
+      "quoteStyle": "single",
+      "trailingCommas": "all"
     }
   },
   "css": {
@@ -570,33 +556,6 @@
   },
   "overrides": [
     {
-      // Configuration files that often need default exports
-      "includes": [
-        "*.config.{js,ts,mjs,cjs,mts,cts}",
-        "vite.config.*",
-        "vitest.config.*",
-        "jest.config.*",
-        "rollup.config.*",
-        "webpack.config.*",
-        "eslint.config.*",
-        "prettier.config.*",
-        "stylelint.config.*",
-        "commitlint.config.*",
-        "lint-staged.config.*",
-        "postcss.config.*",
-        "tailwind.config.*",
-        "playwright.config.*",
-        "cypress.config.*",
-        "babel.config.*",
-        "metro.config.*",
-        "next.config.*",
-        "nuxt.config.*",
-        "astro.config.*",
-        "svelte.config.*",
-        "tsup.config.*"
-      ]
-    },
-    {
       // Test files
       "includes": ["**/*.{test,spec}.{ts,tsx,js,jsx}", "**/__tests__/**/*"],
       "linter": {
@@ -605,22 +564,7 @@
             "noExcessiveCognitiveComplexity": "off"
           },
           "suspicious": {
-            "noConsole": "off",
             "noExplicitAny": "off"
-          }
-        }
-      }
-    },
-    {
-      // Scripts and CLI tools
-      "includes": ["**/scripts", "**/bin", "*.mjs", "*.cjs"],
-      "linter": {
-        "rules": {
-          "suspicious": {
-            "noConsole": "off"
-          },
-          "style": {
-            "noProcessEnv": "off"
           }
         }
       }
@@ -639,7 +583,7 @@
     },
     {
       // Environment and type definition files
-      "includes": ["**/*.d.ts", "**/{env,global,types}.d.ts"],
+      "includes": ["**/*.d.ts"],
       "linter": {
         "rules": {
           "correctness": {
@@ -650,15 +594,8 @@
       }
     },
     {
-      // Files that should not be processed (build output, generated files, non-JS files)
+      // Skip minified assets and generated declarations.
       "includes": [
-        "**/dist",
-        "**/build",
-        "**/.next",
-        "**/.open-next",
-        "**/.nuxt",
-        "**/out",
-        "**/coverage",
         "**/*.min.js",
         "**/*.min.css",
         "**/worker-configuration.d.ts",
@@ -673,15 +610,6 @@
       }
     },
     {
-      // Package.json and similar JSON config files
-      "includes": ["**/package.json", ".github/**/*.json"],
-      "json": {
-        "parser": {
-          "allowTrailingCommas": true
-        }
-      }
-    },
-    {
       // JSONC files (JSON with Comments) - tsconfig.json is technically JSONC
       "includes": [
         "**/*.jsonc",
@@ -693,28 +621,6 @@
         "parser": {
           "allowComments": true,
           "allowTrailingCommas": true
-        }
-      }
-    },
-    {
-      // Next.js specific files that often need top-level await and document/head imports
-      "includes": ["**/next.config.*"],
-      "linter": {
-        "rules": {
-          "suspicious": {
-            "useAwait": "off"
-          }
-        }
-      }
-    },
-    {
-      // Next.js page and layout files that often need top-level await and document/head imports
-      "includes": ["**/page.{ts,tsx,js,jsx}", "**/layout.{ts,tsx,js,jsx}"],
-      "linter": {
-        "rules": {
-          "suspicious": {
-            "useAwait": "off"
-          }
         }
       }
     }

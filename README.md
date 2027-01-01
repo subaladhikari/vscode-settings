@@ -5,6 +5,17 @@ My VS Code setup for JavaScript, TypeScript, React, Next.js and Shopify Liquid.
 Install the extensions once. The user settings let each tool check the project before it runs.
 Choose **one workspace setup per project** to enable formatting and fixes on save.
 
+## Where the files go
+
+| Source                                                     | Destination                                                                                                                         |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [vscode/](./vscode/)                                       | VS Code user settings and keyboard shortcuts for your active profile                                                                |
+| [biome/](./biome/), [eslint/](./eslint/) or [oxc/](./oxc/) | One preset per project. Put `settings.json` and `extensions.json` in `.vscode/`. Put the selected tool configs in the project root. |
+| [prettier/](./prettier/)                                   | Project root for projects using Prettier                                                                                            |
+| [root/](./root/)                                           | Your home directory for Git and Windows Git Bash settings                                                                           |
+| [agents/](./agents/)                                       | Project root for the coding assistant you use                                                                                       |
+| [instructions/](./instructions/)                           | Custom instructions field in your assistant's preferences                                                                           |
+
 ## Set up VS Code once
 
 1. Run **Preferences: Open User Settings (JSON)** from the Command Palette. Merge
@@ -54,7 +65,8 @@ Prettier config. The separate EditorConfig extension still works.
 
 Open the project root in VS Code. Create `.vscode/` there if needed. Copy the two linked files from
 one row into that folder, keeping their names. If the files already exist, merge the settings and
-recommendations. Remove conflicting formatter assignments from any previous setup.
+recommendations. When switching presets, remove the old preset's tool switches, language-specific
+formatters and save actions first. Keep unrelated project settings.
 
 | Setup             | Copy into `.vscode/`                                                                  | What happens on manual save                                           |
 | ----------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -65,6 +77,27 @@ recommendations. Remove conflicting formatter assignments from any previous setu
 All three keep format on paste off. For TypeScript projects, install TypeScript locally if needed.
 The presets look for `node_modules/typescript/lib`. Run the commands below from the project root
 using your project's package manager.
+
+### React and Next.js
+
+The standard Biome and Oxlint presets support React and allow native `<img>` elements. Accessibility
+checks still apply. For Next.js, copy the matching extra file beside your main config in the project
+root. Add the entry below at the top level of the main config. If you already use `extends`, append
+the path to that array.
+
+| Main config      | Extra file                                   | Entry in the main config            |
+| ---------------- | -------------------------------------------- | ----------------------------------- |
+| `biome.jsonc`    | [biome.next.jsonc](./biome/biome.next.jsonc) | `"extends": ["./biome.next.jsonc"]` |
+| `.oxlintrc.json` | [oxlint.next.json](./oxc/oxlint.next.json)   | `"extends": ["./oxlint.next.json"]` |
+
+These rules check Next.js image usage, client components, document imports and font loading. They
+also allow async page and layout functions without an `await`.
+
+### Formatting conventions
+
+Biome, Oxfmt and Prettier use single quotes in JavaScript and TypeScript, double quotes in JSX and
+trailing commas wherever supported. All three skip Shopify's `config/settings_data.json`. Biome
+accepts comments and trailing commas in JSONC files and keeps `package.json` strict.
 
 ### Biome
 
@@ -95,7 +128,7 @@ Keep their leading dots. Merge any existing project rules before replacing a fil
 
 | File                                   | Purpose                                                                                                                           |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| [.oxlintrc.json](./oxc/.oxlintrc.json) | JS, TypeScript, React, Next.js and accessibility rules, with overrides for tests, stories, declarations and Next.js routes.       |
+| [.oxlintrc.json](./oxc/.oxlintrc.json) | JS, TypeScript, React and accessibility rules, with overrides for tests, stories and declarations.                                |
 | [.oxfmtrc.json](./oxc/.oxfmtrc.json)   | Two-space indentation, 100-column wrapping, single quotes in JS, double quotes in JSX, import sorting and Tailwind class sorting. |
 
 The [Oxc workspace settings](./oxc/settings.json) disable Biome and enable Oxfmt for the listed
@@ -157,12 +190,28 @@ characters total. Issue and breaking-change footers are included only when appli
 | [.editorconfig](./.editorconfig)     | Copy to the project root and install `EditorConfig.EditorConfig`. Sets UTF-8, LF, two-space indentation and a final newline. Preserves Markdown trailing spaces.                                        |
 | [.gitignore](./.gitignore)           | Merge the Node dependency exclusions into the project's existing `.gitignore`.                                                                                                                          |
 
-## AI instructions
+## Coding assistants
 
-Review these templates and adapt them to the project before sharing them with a team.
+The [agents/](./agents/) folder holds project instruction templates. Both files currently contain
+the same guidance. Choose the filename your assistant reads and merge the guidance with any existing
+project instructions.
 
-- [AGENTS.md](./ai/AGENTS.md) and [CLAUDE.md](./ai/CLAUDE.md) contain coding and review guidance.
-  Copy the file your assistant reads to the project root under its original name.
-- [PERSONALIZATION.md](./ai/PERSONALIZATION.md) contains long and short versions for a custom
-  instructions field. Choose the version that fits.
-- [BACKUP.md](./ai/BACKUP.md) is an alternative instruction set for reference.
+| Assistant                                 | Template                        | Destination                     |
+| ----------------------------------------- | ------------------------------- | ------------------------------- |
+| Codex and other tools that read AGENTS.md | [AGENTS.md](./agents/AGENTS.md) | `AGENTS.md` in the project root |
+| Claude Code                               | [CLAUDE.md](./agents/CLAUDE.md) | `CLAUDE.md` in the project root |
+
+If you use both tools, keep both copies in sync. Copilot's Source Control button uses the
+[commit message instructions](#generate-git-commit-messages) in VS Code user settings.
+
+## Personal instructions
+
+Choose one template from [instructions/](./instructions/). Paste the body into your assistant's
+custom instructions field. Leave out the Markdown heading and the blank line after it to stay within
+the stated character limit.
+
+| Template                                                | When to use it                              |
+| ------------------------------------------------------- | ------------------------------------------- |
+| [PERSONALIZATION.md](./instructions/PERSONALIZATION.md) | Full version for a 5,000-character field    |
+| [COMPACT.md](./instructions/COMPACT.md)                 | Short version for a 1,500-character field   |
+| [BACKUP.md](./instructions/BACKUP.md)                   | Earlier wording for reference or comparison |

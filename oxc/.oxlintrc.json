@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "oxc", "unicorn", "import", "react", "jsx-a11y", "nextjs", "jest"],
+  "plugins": ["typescript", "oxc", "unicorn", "import", "react", "jsx-a11y", "jest"],
   "categories": {
     "correctness": "off"
   },
@@ -297,15 +297,7 @@
     "jsx-a11y/role-has-required-aria-props": "error",
     "jsx-a11y/role-supports-aria-props": "error",
     "jsx-a11y/scope": "error",
-    "jsx-a11y/tabindex-no-positive": "error",
-    "nextjs/google-font-display": "error",
-    "nextjs/google-font-preconnect": "error",
-    "nextjs/no-async-client-component": "error",
-    "nextjs/no-document-import-in-page": "error",
-    "nextjs/no-head-element": "error",
-    "nextjs/no-head-import-in-document": "error",
-    "nextjs/no-img-element": "error",
-    "nextjs/no-unwanted-polyfillio": "error"
+    "jsx-a11y/tabindex-no-positive": "error"
   },
   "overrides": [
     {
@@ -335,12 +327,6 @@
       "rules": {
         "no-unused-vars": "off",
         "no-undef": "off"
-      }
-    },
-    {
-      "files": ["**/next.config.*", "**/{page,layout}.{js,jsx,ts,tsx}"],
-      "rules": {
-        "require-await": "off"
       }
     }
   ]

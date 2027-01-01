@@ -17,7 +17,7 @@ alias gswc='git switch -c'
 alias gp='git pull'
 alias gf='git fetch'
 alias gps='git push'
-alias gfp='git fetch && git pull'
+alias gfp='gp'
 
 # Navigation
 alias ..='cd ..'

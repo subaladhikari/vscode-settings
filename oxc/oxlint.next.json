@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["nextjs"],
+  "rules": {
+    "nextjs/google-font-display": "error",
+    "nextjs/google-font-preconnect": "error",
+    "nextjs/no-async-client-component": "error",
+    "nextjs/no-document-import-in-page": "error",
+    "nextjs/no-head-element": "error",
+    "nextjs/no-head-import-in-document": "error",
+    "nextjs/no-img-element": "error",
+    "nextjs/no-unwanted-polyfillio": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/next.config.*", "**/{page,layout}.{js,jsx,ts,tsx}"],
+      "rules": {
+        "require-await": "off"
+      }
+    }
+  ]
+}
