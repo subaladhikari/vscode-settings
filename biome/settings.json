@@ -36,9 +36,6 @@
   "[markdown]": {
     "editor.defaultFormatter": "biomejs.biome"
   },
-  "[mdx]": {
-    "editor.defaultFormatter": "biomejs.biome"
-  },
   "[svelte]": {
     "editor.defaultFormatter": "biomejs.biome"
   },

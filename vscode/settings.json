@@ -299,10 +299,12 @@
   "workbench.tree.indent": 8,
   "workbench.tree.renderIndentGuides": "always",
 
-  // Oxc
+  // Enable project tools in workspace settings.
+  "biome.enabled": false,
+  "eslint.enable": false,
   "oxc.enable": false,
-  // Prettier
   "prettier.enable": false,
+
   // Language overrides
   "[liquid]": {
     "editor.defaultFormatter": "Shopify.theme-check-vscode"

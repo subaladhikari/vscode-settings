@@ -268,15 +268,9 @@
         "noUnmatchableAnbSelector": "error"
       },
       "nursery": {
-        // Typically we don't enable nursery rules anymore (https://github.com/haydenbleasel/ultracite/issues/457)
-        // but this was requested specifically by a lot of people.
-        "useSortedClasses": {
+        "useTailwindSortedClasses": {
           "fix": "safe",
-          "level": "error",
-          "options": {
-            "attributes": ["className"],
-            "functions": ["clsx", "cva", "tw", "twMerge", "cn", "twJoin", "tv"]
-          }
+          "level": "error"
         }
       },
       "performance": {
@@ -518,6 +512,11 @@
         "noSkippedTests": "error"
       }
     }
+  },
+  "tailwind": {
+    "attributes": ["class", "className"],
+    "mergeFunctions": ["clsx", "tw", "twMerge", "cn", "twJoin"],
+    "variantFunctions": ["cva", "tv"]
   },
   "javascript": {
     "formatter": {
