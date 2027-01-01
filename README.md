@@ -13,21 +13,21 @@ Choose **one workspace setup per project** to enable formatting and fixes on sav
 | [biome/](./biome/), [eslint/](./eslint/) or [oxc/](./oxc/) | One preset per project. Put `settings.json` and `extensions.json` in `.vscode/`. Put the selected tool configs in the project root. |
 | [prettier/](./prettier/)                                   | Project root for projects using Prettier                                                                                            |
 | [root/](./root/)                                           | Your home directory for Git, Windows Git Bash or macOS Zsh settings                                                                 |
-| [shared/](./shared/)                                       | Team commit instructions and a workspace setting for any project preset                                                             |
-| [agents/](./agents/)                                       | Project root for the coding assistant you use                                                                                       |
+| [docs/](./docs/README.md)                                  | Project documentation and [commit guidelines](./docs/commit-instructions.md)                                                        |
+| [.vscode/settings.json](./.vscode/settings.json)           | Team workspace settings for Copilot commit messages                                                                                 |
 | [instructions/](./instructions/)                           | Custom instructions field in your assistant's preferences                                                                           |
 
 ## Set up VS Code once
 
 1. Run **Preferences: Open User Settings (JSON)** from the Command Palette. Merge
-   [settings.win.json](./vscode/settings.win.json) or
-   [settings.mac.json](./vscode/settings.mac.json) into your user settings.
+   [win.settings.json](./vscode/win.settings.json) or
+   [mac.settings.json](./vscode/mac.settings.json) into your user settings.
 2. Adjust `projectManager.git.baseFolders`, your terminal profile and font names for your machine.
    The presets use [Tokyo Night Web](https://github.com/subaladhikari/vscode-theme), Material Icon
    Theme and Material Product Icons. Install them or select your own.
 3. Run **Preferences: Open Keyboard Shortcuts (JSON)**. Merge the entries from
-   [keyboard.win.json](./vscode/keyboard.win.json) or
-   [keyboard.mac.json](./vscode/keyboard.mac.json) into the existing array. VS Code reads the
+   [win.keyboard.json](./vscode/win.keyboard.json) or
+   [mac.keyboard.json](./vscode/mac.keyboard.json) into the existing array. VS Code reads the
    destination as `keybindings.json`.
 4. Install the extensions for your chosen setup below. The user settings hide recommendation
    prompts, so check the linked extension lists even if VS Code doesn't prompt you.
@@ -174,27 +174,27 @@ project configuration ahead of VS Code formatting options. For example, change `
 ## Generate Git commit messages
 
 Both personal settings files include commit instructions. To share the same conventions with a team,
-use the two files in [shared/](./shared/). They work with any of the workspace presets above.
+use the workspace settings and guidelines below. They work with any of the workspace presets above.
 
 ### Set up a team repository
 
 1. Open the team repository root in VS Code. Copy
-   [commit-instructions.md](./shared/.github/commit-instructions.md) to
-   `.github/commit-instructions.md` at that root.
-2. Copy [settings.json](./shared/.vscode/settings.json) to `.vscode/settings.json`. If the workspace
+   [commit-instructions.md](./docs/commit-instructions.md) to `docs/commit-instructions.md` at that
+   root.
+2. Copy [settings.json](./.vscode/settings.json) to `.vscode/settings.json`. If the workspace
    already has settings, merge only the following property into its existing JSON object. Keep your
    formatter and linter settings intact.
 
    ```json
    {
      "github.copilot.chat.commitMessageGeneration.instructions": [
-       { "file": ".github/commit-instructions.md" }
+       { "file": "docs/commit-instructions.md" }
      ]
    }
    ```
 
 3. Commit both destination files to the team repository. The path is relative to the open workspace
-   root. Leave the `shared/` wrapper in this template repository.
+   root.
 
 ### Generate and review a message
 
@@ -210,8 +210,8 @@ fix(checkout): prevent duplicate submissions
 - Keep a second click from placing another order while payment is pending 🛒
 ```
 
-Edit `.github/commit-instructions.md` to change the team convention. These instructions guide
-Copilot's drafts. They do not validate commits or require teammates to install a snippet.
+Edit `docs/commit-instructions.md` to change the team convention. These instructions guide Copilot's
+drafts. They do not validate commits or require teammates to install a snippet.
 
 ## Git, shell and repository files
 
@@ -225,17 +225,31 @@ Copilot's drafts. They do not validate commits or require teammates to install a
 
 ## Coding assistants
 
-The [agents/](./agents/) folder holds project instruction templates. Both files currently contain
-the same guidance. Choose the filename your assistant reads and merge the guidance with any existing
-project instructions.
+### Working in this repository
 
-| Assistant                                 | Template                        | Destination                     |
-| ----------------------------------------- | ------------------------------- | ------------------------------- |
-| Codex and other tools that read AGENTS.md | [AGENTS.md](./agents/AGENTS.md) | `AGENTS.md` in the project root |
-| Claude Code                               | [CLAUDE.md](./agents/CLAUDE.md) | `CLAUDE.md` in the project root |
+[AGENTS.md](./AGENTS.md) contains the shared editing and validation rules. The root
+[CLAUDE.md](./CLAUDE.md) imports them with `@AGENTS.md`. Add Claude Code-specific guidance below the
+import only when needed.
 
-If you use both tools, keep both copies in sync. Copilot's Source Control button uses the
-[commit message instructions](#generate-git-commit-messages) configured in VS Code.
+### Reusing this pattern
+
+Keep one shared `AGENTS.md` at the project root. Point it to the project's existing documentation
+and commit guidelines. For a project that keeps both in `docs/`, start with this example.
+
+```markdown
+# Agent instructions
+
+Read [the project guide](./docs/README.md) before editing. Follow its architecture, coding
+conventions and workflow.
+
+- Keep project documentation in `docs/` and link new guides from [the index](./docs/README.md).
+- Run the checks relevant to your changes. Report the results and any checks you skipped.
+- When committing, follow the [commit guidelines](./docs/commit-instructions.md).
+- Keep shared rules here and tool-specific instructions in the relevant tool's file.
+```
+
+For Claude Code, copy the root [CLAUDE.md](./CLAUDE.md) alongside that file. If the project already
+has a `CLAUDE.md`, put `@AGENTS.md` on its own line above any Claude-specific guidance.
 
 ## Personal instructions
 
