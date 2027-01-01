@@ -4,6 +4,9 @@
   "oxc.enable": true,
   "oxc.enable.oxfmt": true,
   "oxc.enable.oxlint": true,
+  "oxc.lint.run": "onType",
+  "oxc.requireConfig": false,
+  "oxc.fixKind": "safe_fix",
   "editor.formatOnPaste": false,
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
