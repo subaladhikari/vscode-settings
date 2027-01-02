@@ -145,16 +145,7 @@
   // GitHub Copilot
   "github.copilot.chat.commitMessageGeneration.instructions": [
     {
-      "text": "Return only the plain-text commit message. Base it on the changes being committed. Use Conventional Commits: type(scope): summary. Choose a lowercase type that reflects the main intent and a short lowercase scope naming the affected component. Start the summary with an imperative verb, keep it to 50 characters or fewer and omit the final period."
-    },
-    {
-      "text": "After a blank line, explain the reason for the change and its impact in up to four short bullets. End each bullet with one relevant emoji. Keep the body under 300 characters. Omit it if it would repeat the subject. Avoid file lists, trivial details and unsupported claims."
-    },
-    {
-      "text": "Separate footers from the preceding text with a blank line. Put Branch: <name> first, replacing <name> with the exact current local branch name for this repository, preserving case and slashes. If the branch is unknown or HEAD is detached, omit this line. Never guess, use a merge target or print a placeholder."
-    },
-    {
-      "text": "Use Closes #123 only for a known issue resolved by this change, substituting the actual issue number. For incompatible changes, use BREAKING CHANGE: followed by the impact and any required migration steps."
+      "text": "Return only plain text without emojis. Separate sections with one blank line. Review all paths, statuses and diffs. Group related changes and detect moves or renames across matching deletions and additions. Use type(branch): summary. Choose a lowercase type for the overall change. Copy the exact current local branch, preserving case and slashes. Never use a component or merge target. Omit (branch) if unknown or detached. Start the summary with an imperative verb, use at most 50 characters and omit the final period. If needed, explain impact and distinct changes in up to five bullets, one short sentence each, under 300 characters total. Skip introductions, filler, file lists and unsupported claims. Footers are optional, one per line. Use real issue numbers only. Use Closes #123 for a resolved issue or Refs: #123 for one that stays open. For incompatible changes, use BREAKING CHANGE: with impact and migration steps. No branch footer or placeholders."
     }
   ],
   "github.copilot.chat.languageContext.fix.typescript.enabled": true,
@@ -200,6 +191,7 @@
   },
 
   // JavaScript and TypeScript
+  "js/ts.experimental.useTsgo": true,
   "js/ts.preferences.quoteStyle": "single",
   "js/ts.updateImportsOnFileMove.enabled": "always",
 
@@ -316,13 +308,13 @@
   // Biome and Oxlint wait for project configuration.
   "biome.enabled": true,
   "biome.requireConfiguration": true,
+
+  // Enable Oxfmt in the Oxc workspace only.
+  "oxc.enable.oxfmt": false,
   "oxc.enable.oxlint": true,
   "oxc.requireConfig": true,
   "oxc.lint.run": "onType",
   "oxc.fixKind": "safe_fix",
-
-  // Enable Oxfmt in the Oxc workspace only.
-  "oxc.enable.oxfmt": false,
 
   // Let ESLint probe supported files without forcing validation.
   "eslint.enable": true,
