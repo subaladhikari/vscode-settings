@@ -202,13 +202,19 @@ Sign in to GitHub Copilot in VS Code, open **Source Control**, stage the changes
 sparkle icon beside the commit message box. Review the draft before committing.
 
 The instructions ask for a Conventional Commits subject, a short explanation of impact and footers
-only when applicable. For example, a checkout fix might produce this draft.
+when applicable. For example, a checkout fix on `fix/checkout` might produce this draft.
 
 ```text
 fix(checkout): prevent duplicate submissions
 
 - Keep a second click from placing another order while payment is pending 🛒
+
+Branch: fix/checkout
 ```
+
+The footer records the local branch at draft time. If Copilot lacks branch context, it should
+omit the footer. Before committing, check the name with `git branch --show-current` and add or
+correct the footer if needed. Leave it out if the command returns an empty name.
 
 Edit `docs/commit-instructions.md` to change the team convention. These instructions guide Copilot's
 drafts. They do not validate commits or require teammates to install a snippet.

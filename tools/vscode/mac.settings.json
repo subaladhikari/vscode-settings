@@ -16,6 +16,9 @@
   // Color Highlight
   "color-highlight.markRuler": false,
 
+  // Claude Code
+  "claudeCode.hideOnboarding": true,
+
   // CSS
   "css.format.spaceAroundSelectorSeparator": true,
 
@@ -27,21 +30,21 @@
     "source.fixAll": "never",
     "source.organizeImports": "never"
   },
-  "editor.codeLensFontFamily": "'Cascadia Code NF', Consolas, monospace",
+  "editor.codeLensFontFamily": "'LigaPragmataProMonoNerdFontPropo', Consolas, monospace",
   "editor.cursorBlinking": "solid",
   "editor.cursorSmoothCaretAnimation": "on",
   "editor.find.addExtraSpaceOnTop": false,
-  "editor.fontFamily": "'Cascadia Code NF', Consolas, monospace",
+  "editor.fontFamily": "'LigaPragmataProMonoNerdFontPropo', Consolas, monospace",
   "editor.fontLigatures": true,
-  "editor.fontSize": 15,
+  "editor.fontSize": 16,
   "editor.formatOnPaste": false,
   "editor.formatOnSave": false,
   "editor.guides.bracketPairs": "active",
   "editor.guides.bracketPairsHorizontal": "active",
   "editor.hover.enabled": "on",
-  "editor.inlayHints.fontFamily": "'Cascadia Code NF', Consolas, monospace",
+  "editor.inlayHints.fontFamily": "'LigaPragmataProMonoNerdFontPropo', Consolas, monospace",
   "editor.inlineSuggest.edits.showCollapsed": true,
-  "editor.letterSpacing": 0.25,
+  "editor.letterSpacing": 2,
   "editor.lightbulb.enabled": "onCode",
   "editor.lineHeight": 1.75,
   "editor.linkedEditing": true,
@@ -143,17 +146,6 @@
   "git.terminalAuthentication": false,
 
   // GitHub Copilot
-  "github.copilot.chat.commitMessageGeneration.instructions": [
-    {
-      "text": "Return only the commit message in plain text. Use Conventional Commits with a subject in the form type(scope): summary. Choose a specific scope from the changes and write an imperative summary of at most 50 characters."
-    },
-    {
-      "text": "After a blank line, explain why the change matters and its impact in up to four short bullets. End each bullet with a relevant emoji. Keep the entire body under 300 characters. Avoid file lists, trivial details and unsupported claims."
-    },
-    {
-      "text": "Add a footer only when supported by the context. Use Closes #123 with the actual issue number when the change resolves a known issue, and BREAKING CHANGE: followed by the impact for a breaking change. Never invent an issue number."
-    }
-  ],
   "github.copilot.chat.languageContext.fix.typescript.enabled": true,
   "github.copilot.chat.languageContext.inline.typescript.enabled": true,
   "github.copilot.chat.languageContext.typescript.enabled": true,
@@ -166,6 +158,20 @@
     "scminput": false
   },
   "github.copilot.nextEditSuggestions.enabled": false,
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Return only the plain-text commit message. Base it on the changes being committed. Use Conventional Commits: type(scope): summary. Choose a lowercase type that reflects the main intent and a short lowercase scope naming the affected component. Start the summary with an imperative verb, keep it to 50 characters or fewer and omit the final period."
+    },
+    {
+      "text": "After a blank line, explain the reason for the change and its impact in up to four short bullets. End each bullet with one relevant emoji. Keep the body under 300 characters. Omit it if it would repeat the subject. Avoid file lists, trivial details and unsupported claims."
+    },
+    {
+      "text": "Separate footers from the preceding text with a blank line. Put Branch: <name> first, replacing <name> with the exact current local branch name for this repository, preserving case and slashes. If the branch is unknown or HEAD is detached, omit this line. Never guess, use a merge target or print a placeholder."
+    },
+    {
+      "text": "Use Closes #123 only for a known issue resolved by this change, substituting the actual issue number. For incompatible changes, use BREAKING CHANGE: followed by the impact and any required migration steps."
+    }
+  ],
 
   // Image Preview
   "gutterpreview.currentColorForSVG": "black",
@@ -221,7 +227,10 @@
   "package-json-upgrade.patchUpgradeColorOverwrite": "#22C55E",
 
   // Project Manager
-  "projectManager.git.baseFolders": ["C:/Users/subal/Code"],
+  "projectManager.git.baseFolders": [
+    "C:/Users/subal/Code",
+    "C:/Users/subal/Github"
+  ],
   "projectManager.git.ignoredFolders": ["node_modules", "out", "dist", "build", ".next", "vendor"],
   "projectManager.git.maxDepthRecursion": 4,
   "projectManager.sortList": "Name",
@@ -258,28 +267,43 @@
 
   // Terminal
   "terminal.integrated.cursorStyle": "line",
-  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "terminal.integrated.defaultProfile.osx": "zsh",
   "terminal.integrated.enablePersistentSessions": false,
-  "terminal.integrated.fontFamily": "'Cascadia Code NF', Consolas, monospace",
-  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.fontFamily": "'LigaPragmataProMonoNerdFontPropo', Consolas, monospace",
+  "terminal.integrated.fontSize": 15,
   "terminal.integrated.initialHint": false,
+  "terminal.integrated.letterSpacing": 2,
   "terminal.integrated.lineHeight": 1.5,
-  "terminal.integrated.profiles.windows": {
-    "Command Prompt": {
-      "args": [],
-      "icon": "terminal-cmd",
-      "path": ["${env:windir}\\Sysnative\\cmd.exe", "${env:windir}\\System32\\cmd.exe"]
+  "terminal.integrated.stickyScroll.enabled": false,
+  "terminal.integrated.profiles.osx": {
+    "bash": {
+      "path": "bash",
+      "args": [
+        "-l"
+      ],
+      "icon": "terminal-bash"
     },
-    "Git Bash": {
-      "args": ["--login", "-i"],
-      "path": "C:\\Program Files\\Git\\bin\\bash.exe"
+    "zsh": {
+      "path": "/bin/zsh",
+      "args": [
+        "-l"
+      ]
     },
-    "PowerShell": {
-      "icon": "terminal-powershell",
-      "source": "PowerShell"
+    "fish": {
+      "path": "fish",
+      "args": [
+        "-l"
+      ]
+    },
+    "tmux": {
+      "path": "tmux",
+      "icon": "terminal-tmux"
+    },
+    "pwsh": {
+      "path": "pwsh",
+      "icon": "terminal-powershell"
     }
   },
-  "terminal.integrated.stickyScroll.enabled": false,
 
   // Shopify Theme Check
   "themeCheck.checkOnChange": true,
@@ -289,6 +313,7 @@
   // Window
   "window.confirmSaveUntitledWorkspace": false,
   "window.newWindowProfile": "Default",
+  "window.zoomLevel": 0.5,
 
   // Workbench
   "workbench.browser.openLocalhostLinks": false,
@@ -310,7 +335,7 @@
   "workbench.tree.indent": 8,
   "workbench.tree.renderIndentGuides": "always",
 
-  // Biome and Oxlint wait for project configuration.
+    // Biome and Oxlint wait for project configuration.
   "biome.enabled": true,
   "biome.requireConfiguration": true,
   "oxc.enable.oxlint": true,
