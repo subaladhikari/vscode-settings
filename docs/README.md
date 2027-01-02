@@ -17,13 +17,13 @@ Central index for project documentation. All project-related information lives i
 - [Reviewing code](./review-instructions.md)
 - [Commit messages](./commit-instructions.md)
 
-## Sharing Copilot instructions
+## Sharing agent instructions
 
-Copy [the repository instructions](../.github/copilot-instructions.md) and the four guides
-above into the same relative paths in the target repository. Merge existing instructions.
-The repository file includes the core coding and testing rules.
+Keep shared rules in [AGENTS.md](../AGENTS.md) at the repository root. Copy the four guides
+above into `docs/` and merge the rules with any existing instructions. For Claude Code, add
+`@AGENTS.md` on its own line in the root [CLAUDE.md](../CLAUDE.md).
 
-Open the repository root in VS Code. Merge the commit and review entries from
+For Copilot, open the repository root in VS Code. Merge the commit and review entries from
 [workspace settings](../.vscode/settings.json) into the project's `.vscode/settings.json`.
 Both file paths resolve from the workspace root. No personal preset is required.
 
