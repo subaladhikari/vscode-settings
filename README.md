@@ -13,6 +13,7 @@ Choose **one workspace setup per project** to enable formatting and fixes on sav
 | [biome/](./biome/), [eslint/](./eslint/) or [oxc/](./oxc/) | One preset per project. Put `settings.json` and `extensions.json` in `.vscode/`. Put the selected tool configs in the project root. |
 | [prettier/](./prettier/)                                   | Project root for projects using Prettier                                                                                            |
 | [root/](./root/)                                           | Your home directory for Git, Windows Git Bash or macOS Zsh settings                                                                 |
-| [docs/](./docs/README.md)                                  | Project documentation and [commit guidelines](./docs/commit-instructions.md)                                                        |
-| [.vscode/settings.json](./.vscode/settings.json)           | Team workspace settings for Copilot commit messages                                                                                 |
+| [docs/](./docs/README.md)                                  | [Shared Copilot guides and setup](./docs/README.md#sharing-copilot-instructions)                                                      |
+| [.github/copilot-instructions.md](./.github/copilot-instructions.md) | Repository guidance for writing code and tests |
+| [.vscode/settings.json](./.vscode/settings.json)           | Workspace settings for Copilot commit messages and selection reviews |
 | [instructions/](./instructions/)                           | Custom instructions field in your assistant's preferences                                                                           |

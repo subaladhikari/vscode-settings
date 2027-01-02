@@ -3,5 +3,10 @@
     {
       "file": "docs/commit-instructions.md"
     }
+  ],
+  "github.copilot.chat.reviewSelection.instructions": [
+    {
+      "file": "docs/review-instructions.md"
+    }
   ]
 }
